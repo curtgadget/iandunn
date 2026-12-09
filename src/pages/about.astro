@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import SiteClose from '../components/SiteClose.astro';
 import PageHeader from '../components/PageHeader.astro';
 
 // The 3gforfree screenshot is a vendored artifact from the 3G repo
@@ -21,7 +21,7 @@ const takeaways = [
   title="About — Ian Dunn"
   description="How a ringtone business Ian Dunn ran through his twenties shaped the engineering leader he became."
 >
-  <SiteNav active="About" />
+  <SiteNav />
 
   <main id="main">
     <PageHeader
@@ -122,7 +122,7 @@ const takeaways = [
     </section>
   </main>
 
-  <SiteFooter />
+  <SiteClose />
 </BaseLayout>
 
 <style>

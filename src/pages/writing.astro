@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import SiteClose from '../components/SiteClose.astro';
 import PageHeader from '../components/PageHeader.astro';
 
 // Posts live in src/content/writing/ — newest first.
@@ -40,7 +40,7 @@ const categories = [
   title="Writing — Ian Dunn"
   description="Notes from Ian Dunn on building, leading, learning, and life."
 >
-  <SiteNav active="Writing" />
+  <SiteNav />
 
   <main id="main">
     <PageHeader
@@ -80,7 +80,7 @@ const categories = [
     </section>
   </main>
 
-  <SiteFooter />
+  <SiteClose />
 </BaseLayout>
 
 <style>

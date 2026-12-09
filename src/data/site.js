@@ -1,9 +1,19 @@
 // site.js — shared site data.
-// Centralized so the nav, footer, and social rows stay in sync.
+// One source for every link, the career record and the short lists on the
+// home page, so the header, the close and the pages never drift.
 
-// App store links for the shipped mobile apps. Centralized so every page
-// points at the same listings. Render them with the official badges via
-// <StoreBadges> — see src/components/StoreBadges.astro.
+// The email address is only ever a mailto: link. Never print it on a page.
+export const LINKS = {
+  call: 'https://calendar.app.google/aEmvi9bEvT1sPwnS8',
+  email: 'mailto:iandunn@iandunn.net',
+  resume: '/ian-dunn-resume.pdf',
+  linkedin: 'https://www.linkedin.com/in/iancdunn',
+  essay: '/writing/build-it-to-run-without-you/',
+  story: '/about',
+};
+
+// App store links for the shipped mobile apps. Render them with the
+// official badges via <StoreBadges>.
 export const APP_LINKS = {
   futave: {
     ios: 'https://apps.apple.com/us/app/futave-what-to-watch/id6758036629',
@@ -15,50 +25,74 @@ export const APP_LINKS = {
   },
 };
 
+// Header links. `key` marks the item a page can show as current.
 export const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Case studies', href: '/projects' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Record', href: '/#record' },
+  { label: 'How I lead', href: '/#lead' },
+  { label: 'What I build', href: '/#build', key: 'build' },
+  { label: 'LinkedIn', href: LINKS.linkedin },
 ];
 
-// Rendered as a list in the footer. Per-app store links live on the case
-// studies via APP_LINKS, not here.
+// Footer, in the artboard's order.
 export const SOCIALS = [
-  { id: 'linkedin', label: 'LinkedIn', handle: 'in/iancdunn', url: 'https://www.linkedin.com/in/iancdunn' },
-  { id: 'threads', label: 'Threads', handle: '@curtgadget', url: 'https://www.threads.com/@curtgadget' },
-  { id: 'instagram', label: 'Instagram', handle: '@curtgadget', url: 'https://www.instagram.com/curtgadget' },
-  { id: 'github', label: 'GitHub', handle: '@curtgadget', url: 'https://github.com/curtgadget' },
-  { id: 'email', label: 'Email', handle: 'iandunn@iandunn.net', url: 'mailto:iandunn@iandunn.net' },
+  { label: 'LinkedIn', url: LINKS.linkedin },
+  { label: 'GitHub', url: 'https://github.com/curtgadget' },
+  { label: 'Threads', url: 'https://www.threads.com/@curtgadget' },
+  { label: 'Instagram', url: 'https://www.instagram.com/curtgadget' },
 ];
 
-// Footer link columns.
-export const FOOTER_COLUMNS = [
+// "Where I've led teams". Dates follow Ian's résumé; the NBCUniversal row
+// covers the tech-lead years before the senior director role (Ian's call,
+// 9 December 2026: show the progression without naming the consultancy).
+export const RECORD = [
   {
-    title: 'Pages',
-    items: [
-      { label: 'Home', url: '/' },
-      { label: 'About', url: '/about' },
-      { label: 'Case studies', url: '/projects' },
-      { label: 'Writing', url: '/writing' },
-      { label: 'Contact', url: '/contact' },
-    ],
+    company: 'Pinterest',
+    role: 'Senior manager, solutions engineering',
+    team: 'An engineering team in the ad sales org, with no PM, building tools for account teams.',
+    years: '2024 to now',
   },
   {
-    title: 'Case studies',
-    items: [
-      { label: 'FutAve', url: '/projects#futave' },
-      { label: 'TheraBasics', url: '/projects#therabasics' },
-      { label: 'Center Ref', url: '/projects#center-ref' },
-      { label: 'Stonefold', url: '/projects#stonefold' },
-    ],
+    company: 'Spotify',
+    role: 'Engineering manager',
+    team: 'Eight full stack engineers in the Music mission, building the merchandise surfaces in the Spotify app, grown from six.',
+    years: '2023 to 2024',
   },
   {
-    title: 'Direct',
-    items: [
-      { label: 'iandunn@iandunn.net', url: 'mailto:iandunn@iandunn.net' },
-      { label: 'Book a call', url: 'https://calendar.app.google/aEmvi9bEvT1sPwnS8' },
-    ],
+    company: 'Netflix',
+    role: 'Engineering manager',
+    team: 'Ten full stack and data engineers supporting the Netflix Studio, grown from six.',
+    years: '2021 to 2023',
   },
+  {
+    company: 'NBCUniversal',
+    role: 'Tech lead, then senior director of engineering',
+    team: "The iOS, Android, Connected TV, Web and Identity teams for NBC's streaming platform.",
+    years: '2016 to 2021',
+  },
+];
+
+export const RECORD_BEFORE =
+  'Before that: senior software engineer at Disney ABC and Verizon, and eight years running my own business.';
+
+// "Three things I tell my team".
+export const PRINCIPLES = [
+  {
+    title: 'Talk to the user, not about the user.',
+    line: 'Engineers sit in the scoping calls and hear the problem firsthand.',
+  },
+  {
+    title: 'Have an opinion before you have a ticket.',
+    line: 'I want engineers to walk into planning with a point of view.',
+  },
+  {
+    title: "Build it so I'm not needed.",
+    line: "If the team can't ship and decide without me, I've built a dependency.",
+  },
+];
+
+export const OUTSIDE_WORK = [
+  { title: "People's Warden", line: 'Elected to represent the laity on my parish vestry.' },
+  { title: 'Board member', line: 'Good Shepherd Manor, affordable senior housing in Leimert Park.' },
+  { title: 'Referee', line: 'AYSO regional referee, U-12, most Saturdays.' },
+  { title: 'Livestream producer', line: "My parish's Sunday service, live at 10 a.m." },
 ];

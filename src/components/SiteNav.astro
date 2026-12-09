@@ -1,157 +1,89 @@
 ---
-// SiteNav — quiet masthead navigation: serif wordmark, a plain identifier
-// subtitle, and five links.
-// Below 760px the links collapse behind a "Menu / Close" text toggle.
+// SiteNav — the teal header on every page: name, four links and Book a call.
+// Book a call jumps to the shared close (#contact), which every page ends with.
+// On phones the name and Book a call share the first row and the four links
+// take a second row. No menu button and no script.
 import { NAV_ITEMS } from '../data/site.js';
 
 interface Props {
-  active?: string;
-  subtitle?: string;
+  /** The nav item to mark as the current page, by its `key`. */
+  current?: string;
 }
-const { active, subtitle = 'Sr. Engineering Manager, Pinterest' } = Astro.props;
+const { current } = Astro.props;
 ---
 
-<header class="site-nav section">
-  <div class="brand-group">
+<header class="site-header">
+  <div class="wrap bar">
     <a class="brand" href="/">Ian Dunn</a>
-    <span class="brand-sub">{subtitle}</span>
+    <nav class="links" aria-label="Primary">
+      <ul>
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={{ current: item.key !== undefined && item.key === current }}
+                aria-current={item.key !== undefined && item.key === current ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a class="btn btn--brass cta" href="#contact">Book a call</a>
   </div>
-
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="site-menu"
-  >
-    <span class="label-closed">Menu</span>
-    <span class="label-open">Close</span>
-  </button>
-
-  <nav class="nav-links" id="site-menu" aria-label="Primary">
-    <ul>
-      {
-        NAV_ITEMS.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class:list={['nav-link', { active: item.label === active }]}
-              aria-current={item.label === active ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
 </header>
 
 <style>
-  .site-nav {
+  .site-header {
+    background: var(--teal);
+    color: var(--blush);
+  }
+  .bar {
+    min-height: 72px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px 32px;
-    padding-block: 22px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .brand-group {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
+    gap: 16px 32px;
   }
   .brand {
-    font: 400 24px/1 var(--font-head);
+    margin-right: auto;
+    font: 400 24px/1 var(--font-display);
     text-decoration: none;
-    color: var(--ink);
   }
-  .brand-sub {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* ── Menu toggle (mobile only) ──────────────────────────── */
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    padding: 4px 0;
-    cursor: pointer;
-    font: 500 13px/1 var(--font-body);
-    letter-spacing: 0.04em;
-    color: var(--ink);
-  }
-  .label-open {
-    display: none;
-  }
-  .site-nav[data-open] .label-closed {
-    display: none;
-  }
-  .site-nav[data-open] .label-open {
-    display: inline;
-  }
-
-  /* ── Links ──────────────────────────────────────────────── */
-  .nav-links ul {
+  .links ul {
     display: flex;
-    gap: 30px;
+    gap: 32px;
   }
-  .nav-link {
-    font: 500 14px/1 var(--font-body);
+  .links a {
+    display: inline-block;
+    padding: 12px 0;
     text-decoration: none;
-    color: var(--ink);
-    padding-bottom: 3px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.18s ease, border-color 0.18s ease;
   }
-  .nav-link:hover {
-    color: var(--accent-strong);
+  .links a.current {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
-  .nav-link.active {
-    color: var(--accent-strong);
-    border-bottom-color: var(--accent);
+  .cta {
+    min-height: 44px;
+    padding: 0 22px;
   }
 
-  /* ── Responsive ─────────────────────────────────────────── */
   @media (max-width: 760px) {
-    .brand-sub {
-      display: none;
+    .bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding-block: 14px 4px;
+      row-gap: 4px;
     }
-    .menu-toggle {
-      display: inline-block;
+    .links {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
-    .nav-links {
-      width: 100%;
-      display: none;
-    }
-    .site-nav[data-open] .nav-links {
-      display: block;
-      padding-top: 4px;
-    }
-    .nav-links ul {
-      flex-direction: column;
-      gap: 16px;
-    }
-    .nav-link {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    /* a filled accent-text label, not a side-stripe, marks the
-       active item in the stacked menu */
-    .nav-link.active {
-      color: var(--accent-strong);
+    .links ul {
+      flex-wrap: wrap;
+      gap: 0 22px;
     }
   }
 </style>
-
-<script>
-  const nav = document.querySelector<HTMLElement>('.site-nav');
-  const toggle = nav?.querySelector<HTMLButtonElement>('.menu-toggle');
-
-  toggle?.addEventListener('click', () => {
-    const open = nav!.toggleAttribute('data-open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-</script>

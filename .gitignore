@@ -17,3 +17,6 @@ node_modules/
 
 # local agent tooling
 .claude/
+
+# design-taste-frontend working folder (holds a Chrome profile)
+.taste-skill/

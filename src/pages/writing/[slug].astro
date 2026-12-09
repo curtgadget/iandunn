@@ -4,7 +4,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
+import SiteClose from '../../components/SiteClose.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing');
@@ -27,7 +27,7 @@ const minutes = Math.max(1, Math.round(post.body.split(/\s+/).length / 200));
 ---
 
 <BaseLayout title={`${post.data.title} — Ian Dunn`} description={post.data.description}>
-  <SiteNav active="Writing" />
+  <SiteNav />
 
   <main id="main">
     <article class="section post">
@@ -48,7 +48,7 @@ const minutes = Math.max(1, Math.round(post.body.split(/\s+/).length / 200));
     </article>
   </main>
 
-  <SiteFooter />
+  <SiteClose />
 </BaseLayout>
 
 <style>

@@ -1,0 +1,82 @@
+---
+// SiteClose — the brass close and footer every page ends with. Its id is the
+// target of the header's Book a call. The email address is linked, never
+// printed.
+import { LINKS, SOCIALS } from '../data/site.js';
+---
+
+<section id="contact" class="ground-brass close" aria-labelledby="close-h">
+  <div class="wrap inner">
+    <div class="top">
+      <div class="ask">
+        <h2 id="close-h" class="display headline">Talk to me about leading engineering teams</h2>
+        <p class="lede">Book a call, or send an email if that's easier.</p>
+      </div>
+      <div class="btn-row actions">
+        <a class="btn btn--ink" href={LINKS.call}>Book a call</a>
+        <a class="btn btn--outline" href={LINKS.resume} download>Download résumé</a>
+        <a class="btn btn--outline" href={LINKS.email}>Send an email</a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>Ian Dunn · Los Angeles</span>
+      <ul class="socials">
+        {SOCIALS.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+      </ul>
+      <span>This site was planned with <a href="/projects/pare">Pare</a></span>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .inner {
+    padding-top: clamp(64px, 8vw, 96px);
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 6vw, 72px);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .ask {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .headline {
+    font-size: clamp(48px, 6.6vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+  }
+  .lede {
+    max-width: 44ch;
+  }
+  .actions {
+    padding-bottom: 8px;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--teal-ink);
+    padding-top: 24px;
+    font-size: 15px;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+  .foot a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+</style>

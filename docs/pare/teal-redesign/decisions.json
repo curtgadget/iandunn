@@ -1,0 +1,76 @@
+{
+  "title": "iandunn.net: building the approved redesign",
+  "intro": "The look and the words are settled by the two artboards, so these are build questions only. My picks are selected. Change only what you disagree with, then send.",
+  "today": "today.json",
+  "decisions": [
+    {
+      "id": "d1",
+      "question": "Which years did you work at Spotify?",
+      "answers": [3],
+      "context": "Your résumé says 'Jul 2023 - Current' for Spotify and 'Apr 2024 - Current' for Pinterest. The table shows years only. The role and team rows come from the résumé: 'Engineering manager' and 'Eight full stack engineers in the Music mission, building the merchandise surfaces in the Spotify app, grown from six.' Pinterest reads '2024 to now'.",
+      "options": [
+        { "id": "a", "label": "2023 to 2024", "detail": "You left Spotify in 2024, before starting at Pinterest in April. The rebuilt résumé gets the same fix.", "recommended": true, "why": "It is the only reading where the two jobs do not overlap, but it is a guess: correct it in a note if wrong." },
+        { "id": "b", "label": "2023 only", "detail": "You left before the end of 2023. The table reads '2023'." }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "Should the NBCUniversal row name Gorilla Logic?",
+      "answers": [4],
+      "previously": "The approved artboard reads 'NBCUniversal · Tech lead, then senior director of engineering · 2016 to 2021'. Since then your résumé arrived, and it lists the tech lead years (2016 to 2019) under Gorilla Logic.",
+      "context": "Someone hiring will hold this table against LinkedIn and the résumé one button away.",
+      "options": [
+        { "id": "a", "label": "Name it in the role", "detail": "Role reads 'Tech lead with Gorilla Logic, then senior director of engineering'. Company and years stay as designed.", "recommended": true, "why": "The row stays one line of your story, and nothing in it can be read as a mismatch with the résumé." },
+        { "id": "b", "label": "Keep as designed", "detail": "No mention of Gorilla Logic. The résumé and the table tell it differently." },
+        { "id": "c", "label": "Director years only", "detail": "'Senior director of engineering · 2019 to 2021'. Accurate, and drops three years of leading that team." }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "What should your Pinterest title say?",
+      "answers": [4],
+      "previously": "The approved artboard says 'Engineering manager at Pinterest' above the headline and 'Engineering manager' in the table. Your résumé says 'Sr. Manager Solutions Engineering'.",
+      "options": [
+        { "id": "a", "label": "Résumé title in the table only", "detail": "Table: 'Senior manager, solutions engineering'. The line above the headline stays 'Engineering manager at Pinterest'.", "recommended": true, "why": "The table is the record and should match the résumé. The line above the headline is plain speech and reads better short." },
+        { "id": "b", "label": "Keep as designed", "detail": "'Engineering manager' in both places. Plainer, and a level below your title." },
+        { "id": "c", "label": "Résumé title in both", "detail": "Also 'Senior manager, solutions engineering at Pinterest · Los Angeles' above the headline. A long first line." }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "What contact details stay on the public résumé?",
+      "answers": [5],
+      "context": "I will rebuild the résumé from a source file in this repo, with your wording and order unchanged, set in the site's fonts. The phone number comes off whatever you choose here.",
+      "options": [
+        { "id": "a", "label": "LinkedIn and iandunn.net only", "detail": "No phone, no email address in the file. People reach you through the site's Book a call and Send an email buttons.", "recommended": true, "why": "A PDF is the easiest thing on a site to scrape, and both routes to you are one click from where it is downloaded." },
+        { "id": "b", "label": "Keep the email address", "detail": "No phone. The email stays, so a printed or forwarded copy still reaches you directly." }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "Do you want to stop and look at the real home page before the project pages are built?",
+      "context": "Pare normally stops at the first real screen when work is judged by looking. Here you approved full mock-ups made from your own photos and words a few hours ago, and nothing ships until you merge the pull request.",
+      "options": [
+        { "id": "a", "label": "Keep building, send me the screen", "detail": "I send a capture of the home page when it exists and carry on. Anything you say about it is fixed before the pull request opens.", "recommended": true, "why": "The risk this stop guards against was spent on the canvas, and a pause here only adds waiting." },
+        { "id": "b", "label": "Stop after the home page", "detail": "Nothing else is built until you have looked at the home page at desktop and phone width and said to carry on." }
+      ]
+    }
+  ],
+  "decided": [
+    { "id": "m0", "what": "This is a medium job: two reviewers will read the plan once.", "why": "It has real choices but touches no stored data, money or sign-in. They check that it can be built; whether you like it was checked on the canvas. Files are kept in docs/pare/teal-redesign." },
+    { "id": "m1", "what": "The look and the words are the two approved artboards, not reopened here.", "why": "You approved them today. Only the two record rows above come back, because the résumé is new evidence.", "answers": [1] },
+    { "id": "m2", "what": "One branch and one pull request, a commit per phase, not merged.", "why": "Set by the task that started this session. Every merge deploys, so a half-built redesign should not reach main." },
+    { "id": "m3", "what": "Project pages live at /projects/futave, /projects/therabasics and /projects/pare, all drawn by one template from src/data/caseStudies.js.", "why": "It follows the address the site already uses. Old /projects and /contact forward to the home page's sections.", "answers": [2] },
+    { "id": "m4", "what": "TheraBasics and Pare get their own words, written from their repos and shown to you on the preview page before anything is built.", "why": "No claim, number or date that is not already in those repos.", "answers": [2] },
+    { "id": "m5", "what": "/about stays its own page for the longer 3gforfree story; /writing and the essay stay. All three are restyled.", "why": "The home page links to both. The header keeps only the links on the artboard." },
+    { "id": "m6", "what": "The career record, the three things you tell your team, the outside-work rows and every link live in src/data/site.js.", "why": "The repo's rule: one source, so pages never drift.", "answers": [3] },
+    { "id": "m7", "what": "The résumé is rebuilt as a PDF from an HTML source in the repo, regenerated with one command. All three buttons download it.", "why": "The next update is an edit and a command, not a design job.", "answers": [5] },
+    { "id": "m8", "what": "Images are copied into this repo, cut to the crops on the artboards and served as resized WebP through Astro's image pipeline. Portraits too.", "why": "The repo already does this for screenshots. No picture gets a caption.", "answers": [6] },
+    { "id": "m9", "what": "Fraunces and Figtree load from Google Fonts, the way today's fonts do.", "why": "No new dependency. Cheap to self-host later." },
+    { "id": "m10", "what": "On a phone: one column, full-width buttons, your name and Book a call on the first header row and the four links on a second row.", "why": "The artboards are desktop only. No menu button, no script." },
+    { "id": "m11", "what": "Your email address is linked, never printed. Book a call opens your existing Google Calendar page.", "why": "Both are already in src/data/site.js." },
+    { "id": "m12", "what": "Center Ref links to centerref.com. Stonefold is not a link.", "why": "Stonefold has nothing to show yet, as its own line says." },
+    { "id": "m13", "what": "CLAUDE.md, .impeccable.md and the README are rewritten to describe the new direction.", "why": "Otherwise the next session rebuilds the old one.", "answers": [7] }
+  ],
+  "notInRun": []
+}

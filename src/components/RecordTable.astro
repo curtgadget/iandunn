@@ -1,0 +1,63 @@
+---
+// RecordTable — "Where I've led teams". Below 800px wide the table keeps its
+// columns and scrolls sideways inside its own box, so the page never does.
+import { RECORD } from '../data/site.js';
+---
+
+<div class="scroller" role="region" aria-label="Where I've led teams, scrolls sideways" tabindex="0">
+  <table class="rec">
+    <thead>
+      <tr>
+        <th scope="col" style="width: 22%">Company</th>
+        <th scope="col" style="width: 24%">Role</th>
+        <th scope="col" style="width: 40%">Team</th>
+        <th scope="col" style="width: 14%">Years</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        RECORD.map((r) => (
+          <tr>
+            <th scope="row" class="company">{r.company}</th>
+            <td>{r.role}</td>
+            <td>{r.team}</td>
+            <td>{r.years}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+  }
+  .rec {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+  .rec th,
+  .rec td {
+    padding: 22px 24px 22px 0;
+    border-top: 1px solid var(--teal-ink);
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .rec thead th {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .rec tbody tr:last-child th,
+  .rec tbody tr:last-child td {
+    border-bottom: 1px solid var(--teal-ink);
+  }
+  .company {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.1;
+  }
+</style>

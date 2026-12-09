@@ -1,0 +1,309 @@
+{
+  "title": "iandunn.net: the build, before it starts",
+  "summary": "The site becomes the approved teal design: a home page that leads with your record, a page each for FutAve, TheraBasics and Pare, and a résumé people can download without your phone number or email in it.",
+  "change": "One cream page of case studies becomes a home page and three project pages.",
+  "today": [
+    {
+      "label": "Approved artboards",
+      "note": "Home and the FutAve project page",
+      "problem": "4 · Two table rows disagree with the résumé"
+    },
+    {
+      "label": "Colours and fonts",
+      "note": "global.css, BaseLayout",
+      "problem": "1 · Old colours and fonts on every page"
+    },
+    {
+      "label": "Home page",
+      "note": "Cream case-study rows",
+      "problem": "3 · Career record is not in the repo"
+    },
+    {
+      "label": "Case studies",
+      "note": "One page, four anchors",
+      "problem": "2 · No page per project, no Pare entry"
+    },
+    {
+      "label": "About, Writing, Contact",
+      "note": "Three pages and one essay"
+    },
+    {
+      "label": "Résumé",
+      "note": "No file on the site",
+      "problem": "5 · Nothing for the three buttons to open"
+    },
+    {
+      "label": "Images",
+      "note": "In three other repos",
+      "problem": "6 · Pictures are outside the repo and too large"
+    },
+    {
+      "label": "Design rules",
+      "note": "CLAUDE.md, .impeccable.md",
+      "problem": "7 · The rules describe the old look"
+    }
+  ],
+  "after": [
+    {
+      "label": "Approved artboards",
+      "note": "Record rows now follow the résumé",
+      "change": "changed"
+    },
+    {
+      "label": "Colours and fonts",
+      "note": "Teal, blush, plaster, brass. Fraunces and Figtree",
+      "change": "changed"
+    },
+    {
+      "label": "Home page",
+      "note": "Record first, three equal products",
+      "change": "changed"
+    },
+    {
+      "label": "Project pages",
+      "note": "FutAve, TheraBasics, Pare, one each",
+      "change": "new"
+    },
+    {
+      "label": "About, Writing",
+      "note": "Same words, new look. Contact is the close of every page",
+      "change": "changed"
+    },
+    {
+      "label": "Résumé",
+      "note": "A PDF with LinkedIn and iandunn.net only",
+      "change": "new"
+    },
+    {
+      "label": "Images",
+      "note": "In this repo, cropped, served as WebP",
+      "change": "moved"
+    },
+    {
+      "label": "Design rules",
+      "note": "Rewritten for the new direction",
+      "change": "changed"
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "name": "Tokens, shell and the home page",
+      "gets": "The new look and the whole home page.",
+      "size": "large",
+      "done": [
+        "Home matches the artboard section for section at 1440 wide",
+        "Nothing scrolls sideways at 1024, 768 or 390; buttons are full width at 390",
+        "A capture of the real home page has been sent to you"
+      ],
+      "relies": "Astro's image pipeline, already used for today's screenshots",
+      "model": "Strongest: it sets the look every later phase inherits"
+    },
+    {
+      "id": "p2",
+      "name": "The three project pages",
+      "gets": "A page each for FutAve, TheraBasics and Pare.",
+      "size": "large",
+      "done": [
+        "/projects/futave matches its artboard word for word",
+        "TheraBasics and Pare show exactly the wording below",
+        "The old /projects and /contact addresses forward to the home page"
+      ],
+      "model": "Strongest: two of the three pages have no picture to copy"
+    },
+    {
+      "id": "p3",
+      "name": "Résumé, About, Writing, 404, docs",
+      "gets": "A résumé to download, and the remaining pages in the new look.",
+      "size": "medium",
+      "done": [
+        "The PDF has no phone number and no email address",
+        "All three Download résumé buttons open it",
+        "About, Writing, the essay and the 404 render in the new look"
+      ],
+      "model": "Middle: the look is set and the résumé is transcription"
+    },
+    {
+      "id": "p4",
+      "name": "Tuning and the finish gate",
+      "gets": "Fixes from looking at the real pages, then the pull request.",
+      "size": "medium",
+      "done": [
+        "Every page checked at 1440, 1024, 768 and 390",
+        "Every link lands, every image has alt text, no captions",
+        "The finish gate's result is in the pull request, not merged"
+      ],
+      "model": "Strongest: it is judgment against the artboards"
+    }
+  ],
+  "wording": [
+    {
+      "where": "Home, hero paragraph (changed: Spotify added)",
+      "text": "That belief is how I manage. I lead an engineering team at Pinterest, and before that I managed teams at Spotify, Netflix and NBCUniversal. I still build products of my own."
+    },
+    {
+      "where": "Home, record, Pinterest",
+      "text": "Senior manager, solutions engineering · An engineering team in the ad sales org, with no PM, building tools for account teams. · 2024 to now"
+    },
+    {
+      "where": "Home, record, Spotify",
+      "text": "Engineering manager · Eight full stack engineers in the Music mission, building the merchandise surfaces in the Spotify app, grown from six. · 2023 to 2024"
+    },
+    {
+      "where": "Home, record, NBCUniversal (as designed)",
+      "text": "Tech lead, then senior director of engineering · The iOS, Android, Connected TV, Web and Identity teams for NBC's streaming platform. · 2016 to 2021"
+    },
+    {
+      "where": "FutAve, \"See its accuracy on futave.com\" opens",
+      "text": "https://futave.com/wave-accuracy"
+    },
+    {
+      "where": "Project pages, \"More of what I build\", FutAve",
+      "text": "A soccer app that picks the one match worth watching tonight."
+    },
+    {
+      "where": "TheraBasics, kicker",
+      "text": "Therapy companion · live on iOS, Android and web"
+    },
+    {
+      "where": "TheraBasics, tagline",
+      "text": "A painted journal for your days and your cycle."
+    },
+    {
+      "where": "TheraBasics, buttons",
+      "text": "Visit therabasics.com (https://therabasics.com), App Store badge, Google Play badge (both from `APP_LINKS`)"
+    },
+    {
+      "where": "TheraBasics, alt text",
+      "text": "Cover: Three TheraBasics screens side by side: the day's plan, a journal page on a painted cover, and a cycle report. · Block 1: The TheraBasics evening check-in: How are you feeling, with five weather answers from great to rough. · Block 2: The TheraBasics home screen showing two practices from the therapist above today's rituals. · Block 3: Plant your day in TheraBasics: today's three tasks, with stickers to tap along the bottom."
+    },
+    {
+      "where": "TheraBasics, the problem",
+      "text": "Therapy is fifty minutes a week. The work happens in the days between, where the therapist can't see it and most tools add to their workload."
+    },
+    {
+      "where": "TheraBasics, the tradeoff",
+      "text": "Built for the therapist's workflow, not for daily-active charts. A client's thirty-second check-in becomes one paragraph, ready before the session starts."
+    },
+    {
+      "where": "TheraBasics, what's different",
+      "text": "I built it with Raven Barrow, PsyD, MA, my wife and a practicing psychologist. When product instinct and clinical reality disagreed, clinical reality won."
+    },
+    {
+      "where": "TheraBasics, block 1",
+      "text": "A check-in that takes thirty seconds / The evening check-in asks one question, how are you feeling, and the answers are weather: great, good, okay, low or rough. One tap is a whole check-in, and every step after it can be skipped."
+    },
+    {
+      "where": "TheraBasics, block 2",
+      "text": "The therapist is in the loop / A therapist can assign a practice with a note, and it shows up on the client's home screen. What the client chooses to share comes back as a short summary to read before the session. Everything else stays private."
+    },
+    {
+      "where": "TheraBasics, block 3",
+      "text": "Version 2.0 is a painted journal / Version 2.0 rebuilt the app around a painted journal. You plan the day by tapping stickers that land at their usual time, write on a cover you choose, and see where you are in your cycle as a resting, growing, blooming or slowing time. / Each of those features was planned with Pare."
+    },
+    {
+      "where": "TheraBasics, how it's built",
+      "text": "The mobile app and the web app live in one repository and share their types and constants. / The web app is both the therapist dashboard and the API. The mobile app talks only to that API."
+    },
+    {
+      "where": "TheraBasics, table",
+      "text": "Mobile apps: Expo and React Native · Dashboard and API: Next.js 15, App Router · Database: PostgreSQL with Drizzle · Sign-in: Amazon Cognito · Subscriptions: RevenueCat · Monitoring: Sentry · Repository: Turborepo and pnpm"
+    },
+    {
+      "where": "Pare, kicker",
+      "text": "Planning process for coding agents · open source, public beta"
+    },
+    {
+      "where": "Pare, tagline",
+      "text": "Design before you build, without the paperwork."
+    },
+    {
+      "where": "Pare, buttons",
+      "text": "View on GitHub (https://github.com/curtgadget/pare), Read the guide (https://github.com/curtgadget/pare/blob/main/docs/guide.md)"
+    },
+    {
+      "where": "Pare, alt text",
+      "text": "Cover: Two Pare pages side by side: a decision about a look with three directions shown as pictures, and a preview of what a build will change. · Block 1: Two questions on a Pare decision page, each with a recommended answer already selected. · Block 2: The end of a Pare preview page: one question left by the reviewers, and the Go ahead and build button. · Block 3: The Today panel of a Pare decision page: five steps, with three numbered problems under the steps they belong to."
+    },
+    {
+      "where": "Pare, the problem",
+      "text": "A coding agent will start building from one sentence. The process I used before to slow it down cost me hours of my own attention on every feature."
+    },
+    {
+      "where": "Pare, the tradeoff",
+      "text": "Pare removes its plan once the work is built and keeps only a short record of what was decided. If you want a lasting spec, it is the wrong tool."
+    },
+    {
+      "where": "Pare, what's different",
+      "text": "Every decision is on one page inside the chat, with a recommended answer already selected, and one button sends them all. Before anything is built you see today beside after."
+    },
+    {
+      "where": "Pare, block 1",
+      "text": "One page of decisions / The agent first shows how that part of the product works today, each problem numbered with its evidence. Then every question that needs me is on one page, with its recommended answer selected and the reason beside it. / List: Look, Decide, Plan, Check, Preview, Build"
+    },
+    {
+      "where": "Pare, block 2",
+      "text": "Then fresh eyes read the plan / It writes a short plan in phases. Reviewers who have not seen the conversation check it against the code, once. Clear fixes are made, and only real judgment calls come back to me before the go-ahead."
+    },
+    {
+      "where": "Pare, block 3",
+      "text": "The newest part is a checked picture of today / Since version 0.11 the first picture is a record the page builder draws and checks. Each numbered problem sits under its step, and the builder refuses a decision page that leaves one unanswered. / This site was planned with Pare. So were TheraBasics 2.0 and FutAve's Lineup Builder."
+    },
+    {
+      "where": "Pare, how it's built",
+      "text": "Pare is a plugin made of plain files: a skill for each stage, three reviewers, and one set of house rules they all read. / It installs into Claude Code, ChatGPT and Codex, OpenCode and Antigravity. Nearly all of its runs so far have been in the Claude desktop app."
+    },
+    {
+      "where": "Pare, table",
+      "text": "Stages: Eight skills, written in Markdown · Reviewers: Three subagents that have not seen the conversation · Pages: One HTML template, filled by a Python script · Dependencies: Python 3 standard library only · License: MIT"
+    },
+    {
+      "where": "About, Writing, 404",
+      "text": "Their existing words, unchanged. The 3gforfree caption is removed."
+    }
+  ],
+  "check": {
+    "verdict": "Ready after fixes. Two reviewers who had not seen the conversation read the plan once. They checked it can be built, not that you will like it. One thing is yours to decide.",
+    "fixed": [
+      "Three links had no address: FutAve's accuracy page, the Pare repository and the Pare guide. All three are now in the wording and open a real page.",
+      "The TheraBasics and Pare covers named no source image and their pictures had no alt text. Both are now written down.",
+      "The footer's link list would have kept your email address in print. The entry is removed; email is a mailto link only.",
+      "An untracked folder holding a Chrome profile could have been swept into a commit. It is now ignored.",
+      "The finish gate had no command or page list. Phase 4 now names both, and says which failures are reported, not fixed.",
+      "Phase 1 left /projects and /contact dead. The forwarding moves into phase 1.",
+      "Phase 2 linked Center Ref and Stonefold to project pages they do not have. Reworded.",
+      "About, Writing and the 404 had no rules to restyle to. Phase 3 now states them, and you get captures.",
+      "The record table scrolls in its own box at 768 wide as well as 390. The check now says so."
+    ],
+    "notDoing": [],
+    "calls": [
+      {
+        "id": "c1",
+        "question": "The résumé PDF: does it name Gorilla Logic?",
+        "context": "Your own résumé lists Tech Lead at Gorilla Logic, 2016 to 2019, then Senior Director at NBC Universal. On the site's table you chose not to name Gorilla Logic. The PDF is a separate document.",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep the résumé as you wrote it",
+            "detail": "Gorilla Logic stays on the PDF. The site's table still does not name it.",
+            "recommended": true,
+            "why": "A résumé is what an employer checks against records, and LinkedIn will say the same."
+          },
+          {
+            "id": "b",
+            "label": "Leave the company name off that line",
+            "detail": "The PDF reads \"Tech Lead, NBC's streaming platform (consultancy), Aug 2016 - Aug 2019\"."
+          }
+        ]
+      }
+    ]
+  },
+  "risks": [
+    "TheraBasics and Pare pages have no approved picture. They follow the FutAve template and Ian sees them first in the pull request.",
+    "The product section is plaster, not black, on those two pages. That is a look choice the artboard does not make.",
+    "The TheraBasics stack table follows its `package.json` files, which disagree with its README. Ian confirms it.",
+    "The résumé's Spotify line says \"Jul 2023 - 2024\" until Ian supplies the month.",
+    "The home artboard's Pare line says \"released December 2026\"; Pare's changelog dates its public beta 29 November 2026. Built as approved and listed for Ian in the pull request.",
+    "All four phases are built in the session that planned them, not in fresh ones, because the task hands this session the whole run."
+  ]
+}
