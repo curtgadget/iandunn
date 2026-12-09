@@ -1,10 +1,12 @@
 ---
-// One post from the Writing collection, set in the site's editorial
-// voice: mono byline, Goudy display, a readable measure, hairline rules.
+// One post from the Writing collection: a teal header band with the byline
+// as a brass label and the title in Fraunces, then the essay on plaster at a
+// readable measure.
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteClose from '../../components/SiteClose.astro';
+import PageHeader from '../../components/PageHeader.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing');
@@ -30,13 +32,11 @@ const minutes = Math.max(1, Math.round(post.body.split(/\s+/).length / 200));
   <SiteNav />
 
   <main id="main">
-    <article class="section post">
-      <header class="post-head">
-        <p class="post-byline">
-          {post.data.category} · {dateLabel} · {minutes} min read
-        </p>
-        <h1 class="post-title">{post.data.title}<span class="period">.</span></h1>
-      </header>
+    <PageHeader
+      eyebrow={`${post.data.category} · ${dateLabel} · ${minutes} min read`}
+      title={post.data.title}
+    />
+    <article class="wrap post">
 
       <div class="prose">
         <Content />
@@ -53,97 +53,60 @@ const minutes = Math.max(1, Math.round(post.body.split(/\s+/).length / 200));
 
 <style>
   .post {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem);
+    padding-block: var(--section-y);
   }
-  .post-head {
-    max-width: 720px;
-  }
-  .post-byline {
-    font: 500 11px/1.5 var(--font-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .post-title {
-    margin-top: 14px;
-    font: 400 clamp(2.2rem, 5.5vw, 3.5rem) / 1.08 var(--font-head);
-    text-wrap: pretty;
-  }
-  .period {
-    color: var(--accent);
-  }
-
-  /* ── Prose — markdown output, styled via :global ────────── */
   .prose {
-    margin-top: clamp(1.75rem, 4vw, 2.5rem);
     max-width: 68ch;
+    font-size: 19px;
+    line-height: 32px;
   }
   .prose :global(p) {
-    margin-top: 1.3em;
-    font: 400 17px/1.7 var(--font-body);
-    color: var(--ink-body);
+    margin: 0 0 22px;
   }
   .prose :global(h2) {
-    margin-top: 2.2em;
-    font: 400 clamp(1.5rem, 3vw, 1.9rem) / 1.2 var(--font-head);
-    color: var(--ink);
-    text-wrap: pretty;
-  }
-  .prose :global(h2 + p) {
-    margin-top: 1em;
+    margin: 48px 0 16px;
+    font: 400 clamp(30px, 3.2vw, 40px) / 1.1 var(--font-display);
+    letter-spacing: -0.02em;
   }
   .prose :global(hr) {
-    margin: 3rem 0 0;
+    margin: 48px 0;
     border: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--teal-ink);
   }
   .prose :global(a) {
-    color: var(--accent-strong);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    transition: color 0.18s ease, border-color 0.18s ease;
-  }
-  .prose :global(a:hover) {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
+    text-decoration-thickness: 1px;
   }
   .prose :global(strong) {
     font-weight: 600;
-    color: var(--ink);
   }
   .prose :global(ul),
   .prose :global(ol) {
-    margin-top: 1.3em;
-    padding-left: 1.2em;
+    margin: 0 0 22px;
+    padding-left: 22px;
+  }
+  .prose :global(ul) {
     list-style: disc;
   }
+  .prose :global(ol) {
+    list-style: decimal;
+  }
   .prose :global(li) {
-    margin-top: 0.5em;
-    font: 400 17px/1.7 var(--font-body);
-    color: var(--ink-body);
+    margin-bottom: 8px;
   }
   .prose :global(blockquote) {
-    margin-top: 1.5em;
-    padding: 0.25em 0 0.25em 1.4em;
-    border-left: 1px solid var(--line);
-    font: italic 400 1.2rem/1.5 var(--font-head);
-    color: var(--ink-soft);
+    margin: 32px 0;
+    padding-left: 24px;
+    border-left: 2px solid var(--teal-ink);
+    font: italic 400 24px/1.35 var(--font-display);
   }
-
   .post-foot {
-    margin-top: clamp(2.5rem, 6vw, 3.5rem);
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
     max-width: 68ch;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--teal-ink);
   }
   .back-link {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.18s ease;
-  }
-  .back-link:hover {
-    color: var(--accent-strong);
+    display: inline-block;
+    padding: 10px 0;
   }
 </style>

@@ -3,18 +3,17 @@
 Ian Dunn's personal site. A portfolio built with [Astro](https://astro.build)
 and deployed as a static site to Cloudflare Pages.
 
-## Status
+## Pages
 
-All five pages are built:
+- Home (`/`): hero, the career record, how I lead, the founder years, what I
+  build, outside work, and the close
+- Project pages: `/projects/futave`, `/projects/therabasics`, `/projects/pare`
+- About (`/about`): the longer 3gforfree story
+- Writing (`/writing`) and one page per essay
+- A 404 page
 
-- Home (`/`)
-- About (`/about`)
-- Case studies (`/projects`)
-- Writing (`/writing`)
-- Contact (`/contact`)
-
-Plus a 404 page. Still to come: the first Writing posts, and a livestream-rig
-photo for the home page's "Off the clock" slot.
+The old `/projects` and `/contact` addresses forward to the matching home-page
+sections.
 
 ## Local development
 
@@ -25,9 +24,14 @@ npm install
 npm run dev        # dev server at http://localhost:4321
 npm run build      # static output to dist/
 npm run preview    # serve the production build locally
+npm run resume     # reprint public/ian-dunn-resume.pdf from resume/resume.html
+npm run images     # re-cut product images from Ian's other repos
 ```
 
 No environment variables are needed; every page builds from data in the repo.
+`npm run resume` needs Google Chrome; `npm run images` needs the FutAve,
+TheraBasics and Pare repos checked out under `~/dev`. Neither runs during a
+deploy: their output is committed.
 
 ## Deployment
 
@@ -40,26 +44,27 @@ unknown routes automatically.
 ```
 src/
   layouts/     BaseLayout: document shell, fonts, meta tags
-  components/  SiteNav, SiteFooter, PageHeader, Plate, CaseStudyRow,
-               StoreBadges, SocialIcon
-  pages/       index, about, projects (case studies), writing, contact, 404
-  data/        site.js: nav, store, social, and footer links
-               caseStudies.js: the shared case-study model (one opinion per
-               product; a `tease` key picks the field shown on Home)
+  components/  SiteNav, SiteClose, PageHeader, ArchPortrait, RecordTable,
+               ProjectFeature, ProjectPage, StoreBadges
+  pages/       index, about, writing, writing/[slug], projects/[id], 404
+  data/        site.js: links, the career record, principles, outside work
+               caseStudies.js: the products, and each project page's content
+               types.ts: the shape of caseStudies.js
+  assets/      portraits and product images, served as resized WebP
   styles/      global.css: design tokens
-public/
-  photos/      portrait imagery
-  logos/       project marks
-  badges/      official App Store / Google Play badge art
+  content/     writing/: the essays (markdown)
+resume/        resume.html: the source of the résumé PDF
+scripts/       prepare-images.mjs, build-resume.mjs
+public/        badges, favicon, the résumé PDF
 ```
 
 ## Design
 
-A warm editorial style: cream paper, ink text, and one terracotta accent kept
-in reserve. Display type is Sorts Mill Goudy, body text is Helvetica Neue, and
-JetBrains Mono is the label voice (eyebrows, captions, case-study numbers).
-The dark panel appears only in the footer.
+Deep teal, blush, plaster and brass, with Fraunces for display and Figtree
+for everything else. Portraits sit in arch frames. Brass is for small labels
+and primary buttons; black appears only behind FutAve's product section.
 
-Colors, fonts, and spacing are CSS custom properties in
-`src/styles/global.css`. Change a token there and it updates across the whole
-site. The design direction is recorded in `.impeccable.md`.
+Colors, fonts and widths are CSS custom properties in `src/styles/global.css`.
+Change a token there and it updates across the whole site. The design
+direction is recorded in `.impeccable.md`; the approved artboards are in
+`docs/pare/teal-redesign/mockups/`.

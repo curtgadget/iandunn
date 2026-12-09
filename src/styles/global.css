@@ -27,20 +27,6 @@
   --gutter: clamp(20px, 5.5vw, 80px);
   --section-y: clamp(64px, 9vw, 104px);
 
-  /* ── Old names, kept until phase 3 restyles the pages that use them ── */
-  --paper: var(--plaster);
-  --paper-sand: var(--blush);
-  --paper-card: #ffffff;
-  --ink: var(--teal-ink);
-  --ink-soft: var(--teal-ink);
-  --ink-body: var(--teal-ink);
-  --muted: var(--teal-ink);
-  --line: var(--teal-ink);
-  --accent: var(--teal);
-  --accent-strong: var(--teal-ink);
-  --font-head: var(--font-display);
-  --font-mono: var(--font-body);
-  --photo-filter: none;
 }
 
 *,
@@ -128,11 +114,6 @@ button {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-/* Old full-bleed helper, kept for the pages phase 3 restyles. */
-.section {
-  padding-inline: max(var(--gutter), calc((100% - var(--max-width)) / 2));
 }
 
 .ground-blush   { background: var(--blush);   color: var(--teal-ink); }
