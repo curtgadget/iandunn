@@ -63,7 +63,10 @@ const { name, status, summary, href, shot, shotAlt, shotBg, shotPosition } = Ast
   .frame {
     flex: 1.2 1 440px;
     min-width: 0;
-    height: clamp(240px, 30vw, 420px);
+    /* The artboard's frame is 663 x 420 at 1440 wide. Keeping that shape,
+       not a fixed height, means a stacked frame grows taller with its width
+       instead of cropping the screenshot to a strip. */
+    aspect-ratio: 663 / 420;
     border-radius: 24px;
   }
   .frame img {
