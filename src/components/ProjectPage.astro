@@ -1,0 +1,448 @@
+---
+// ProjectPage — the template behind every /projects/<id> page, built from the
+// approved FutAve artboard (docs/pare/teal-redesign/mockups/Project-futave.dc.html):
+// hero with cover, Why it exists, the product on screen (three blocks),
+// How it's built, Why it's here with the other two products, and the close.
+import { Image } from 'astro:assets';
+import StoreBadges from './StoreBadges.astro';
+import type { CaseStudy, ProjectPageData } from '../data/types';
+
+interface Props {
+  name: string;
+  page: ProjectPageData;
+  /** The other featured products, for "More of what I build". */
+  others: CaseStudy[];
+}
+const { name, page, others } = Astro.props;
+
+/** Splits "text [label](href) text" into plain and linked pieces. */
+function pieces(text: string) {
+  const out: { text: string; href?: string }[] = [];
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  for (const m of text.matchAll(pattern)) {
+    if (m.index > last) out.push({ text: text.slice(last, m.index) });
+    out.push({ text: m[1], href: m[2] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last) });
+  return out;
+}
+
+const WIDTHS = { phone: [360, 720], card: [520, 1040], bare: [620, 1240] } as const;
+const SIZES = { phone: '360px', card: '(max-width: 760px) 100vw, 520px', bare: '(max-width: 760px) 100vw, 620px' } as const;
+---
+
+<section class="wrap hero" aria-labelledby="project-h">
+  <div class="hero-head">
+    <div class="hero-name">
+      <p class="label">{page.kicker}</p>
+      <h1 id="project-h" class="display hero-title">{name}</h1>
+    </div>
+    <div class="hero-side">
+      <p class="tagline">{page.tagline}</p>
+      <div class="hero-actions">
+        {
+          page.actions.map((a, i) => (
+            <a class:list={['btn', i === 0 ? 'btn--brass' : 'btn--outline']} href={a.href}>
+              {a.label}
+            </a>
+          ))
+        }
+        {page.stores && <StoreBadges ios={page.stores.ios} android={page.stores.android} label={name} />}
+      </div>
+    </div>
+  </div>
+  <div class="cover" style={`background:${page.coverBg}`}>
+    <Image
+      src={page.cover}
+      alt={page.coverAlt}
+      widths={[800, 1280, 1600, 2400]}
+      sizes="(max-width: 1440px) 100vw, 1280px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</section>
+
+<section class="ground-blush" aria-labelledby="why-h">
+  <div class="wrap block stack">
+    <h2 id="why-h" class="h-section">Why it exists</h2>
+    <div class="why">
+      <div class="why-col">
+        <h3 class="why-title">The problem</h3>
+        <p class="why-text">{page.why.problem}</p>
+      </div>
+      <div class="why-col">
+        <h3 class="why-title">The tradeoff</h3>
+        <p class="why-text">{page.why.tradeoff}</p>
+        {page.why.tradeoffLink && <a class="why-link" href={page.why.tradeoffLink.href}>{page.why.tradeoffLink.label}</a>}
+      </div>
+      <div class="why-col">
+        <h3 class="why-title">What's different</h3>
+        <p class="why-text">{page.why.different}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class:list={['stage', `stage--${page.stage}`]} aria-label={`${name} on screen`}>
+  <div class="wrap block stage-inner">
+    {
+      page.blocks.map((b, i) => (
+        <div class:list={['row', { 'row--flip': i % 2 === 1 }]}>
+          <div class:list={['media', `media--${b.frame}`]}>
+            <Image src={b.image} alt={b.imageAlt} widths={[...WIDTHS[b.frame]]} sizes={SIZES[b.frame]} />
+          </div>
+          <div class="row-copy">
+            <h2 class="h-section">{b.heading}</h2>
+            {b.paragraphs.map((p) => (
+              <p class="lede measure">
+                {pieces(p).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}
+              </p>
+            ))}
+            {b.list && (
+              <ul class="ruled">
+                {b.list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="wrap block built" aria-labelledby="built-h">
+  <div class="built-copy">
+    <h2 id="built-h" class="h-section">How it's built</h2>
+    {page.built.paragraphs.map((p) => <p class="lede measure">{p}</p>)}
+  </div>
+  <div class="built-table">
+    <table class="stack-table">
+      <thead>
+        <tr>
+          <th scope="col" style="width: 38%">Part</th>
+          <th scope="col" style="width: 62%">Built with</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          page.built.rows.map(([part, tool]) => (
+            <tr>
+              <th scope="row">{part}</th>
+              <td>{tool}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ground-plaster" aria-labelledby="here-h">
+  <div class="wrap block here">
+    <div class="here-copy">
+      <h2 id="here-h" class="h-section">Why it's here</h2>
+      <p class="lede here-text">
+        I ship my own products the same way I run my team: find a problem, form an opinion, build the
+        smallest version that tests it, and ship it.
+      </p>
+    </div>
+    <nav class="more" aria-labelledby="more-h">
+      <h3 id="more-h" class="more-title">More of what I build</h3>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a class="more-link" href={o.href ?? '/#build'}>
+                <span class="more-name">{o.name}</span>
+                <span>{o.page?.teaser}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .block {
+    padding-block: var(--section-y);
+  }
+  .measure {
+    max-width: 46ch;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .hero-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .hero-name {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: clamp(56px, 7vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .hero-side {
+    flex: 0 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .tagline {
+    font: italic 400 clamp(28px, 2.6vw, 36px) / 1.15 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .cover {
+    aspect-ratio: 2400 / 1030;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Why it exists */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .why {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 48px;
+  }
+  .why-col {
+    flex: 1 1 300px;
+    min-width: 0;
+    border-top: 1px solid var(--teal-ink);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .why-title {
+    font: 400 30px/1.2 var(--font-display);
+  }
+  .why-text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .why-link {
+    padding: 10px 0;
+    align-self: flex-start;
+  }
+
+  /* The product on screen */
+  .stage--black {
+    background: var(--black);
+    color: var(--blush);
+    --rule: var(--rule-black);
+    --card-rule: #2a2a2a;
+    --phone-rim: #1f1f1f;
+  }
+  .stage--plaster {
+    background: var(--plaster);
+    color: var(--teal-ink);
+    --rule: var(--teal-ink);
+    --card-rule: rgba(14, 58, 67, 0.18);
+    --phone-rim: var(--teal-ink);
+  }
+  .stage-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px clamp(48px, 6.6vw, 96px);
+    align-items: center;
+  }
+  .row--flip {
+    flex-direction: row-reverse;
+  }
+  .row-copy {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .media {
+    min-width: 0;
+  }
+  .media img {
+    width: 100%;
+    height: auto;
+  }
+  .media--phone {
+    flex: 0 1 360px;
+    border-radius: 40px;
+    border: 8px solid var(--phone-rim);
+    overflow: hidden;
+  }
+  .media--card {
+    flex: 0 1 520px;
+    border-radius: 24px;
+    border: 1px solid var(--card-rule);
+    overflow: hidden;
+  }
+  .media--bare {
+    flex: 0 1 620px;
+  }
+  .ruled {
+    max-width: 560px;
+  }
+  .ruled li {
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    font: 400 28px/1.2 var(--font-display);
+  }
+  .ruled li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* How it's built */
+  .built {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px clamp(48px, 6.6vw, 96px);
+    align-items: flex-start;
+  }
+  .built-copy {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .built-table {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+  .stack-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+  .stack-table th,
+  .stack-table td {
+    padding: 18px 24px 18px 0;
+    border-top: 1px solid var(--rule-teal);
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .stack-table thead th {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stack-table tbody th {
+    font-weight: 600;
+  }
+  .stack-table tbody tr:last-child th,
+  .stack-table tbody tr:last-child td {
+    border-bottom: 1px solid var(--rule-teal);
+  }
+
+  /* Why it's here */
+  .here {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px clamp(48px, 6.6vw, 96px);
+    align-items: flex-start;
+  }
+  .here-copy {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .here-text {
+    max-width: 50ch;
+  }
+  .more {
+    flex: 0 1 400px;
+    min-width: 0;
+  }
+  .more-title {
+    font-size: 15px;
+    font-weight: 500;
+    padding-bottom: 16px;
+  }
+  .more-link {
+    padding: 20px 0;
+    border-top: 1px solid var(--teal-ink);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .more li:last-child .more-link {
+    border-bottom: 1px solid var(--teal-ink);
+  }
+  .more-name {
+    font: 400 32px/1.1 var(--font-display);
+  }
+
+  @media (max-width: 760px) {
+    .row,
+    .row--flip {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    /* In a column the flex basis would set the height, so let the image
+       decide it. */
+    .media {
+      flex: none;
+    }
+    .media--phone {
+      align-self: center;
+      width: min(100%, 360px);
+    }
+    .hero-actions .btn {
+      width: 100%;
+    }
+    /* Two badges side by side fit a 350px column at 46px tall. */
+    .hero-actions :global(.store-badges) {
+      --badge-h: 46px !important;
+    }
+    .cover {
+      aspect-ratio: 4 / 3;
+    }
+    .more {
+      flex-basis: 100%;
+    }
+  }
+</style>

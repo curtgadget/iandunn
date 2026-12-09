@@ -123,9 +123,9 @@ The clearest evidence that this philosophy works isn't at Pinterest — it's in 
 
 I ship side projects the same way I run my team: find a problem, form an opinion, build the smallest version that tests the thesis, and ship it.
 
-[My soccer app](/projects#futave) doesn't show you every match — it tells you which one is worth your time tonight. That's an opinion. The algorithm makes a call before kickoff, and it's allowed to be wrong. Most apps hedge. Mine takes a position. And once it's running, it runs without me — the Wave Detector scores matches whether I'm watching or not.
+[My soccer app](/projects/futave) doesn't show you every match — it tells you which one is worth your time tonight. That's an opinion. The algorithm makes a call before kickoff, and it's allowed to be wrong. Most apps hedge. Mine takes a position. And once it's running, it runs without me — the Wave Detector scores matches whether I'm watching or not.
 
-[My therapy companion app](/projects#therabasics) was born from a conviction that engagement metrics have no place in clinical work. The dominant apps gamify therapy. Ours doesn't. That's a product decision, and it was made by the people building it — not by a PM weighing engagement KPIs.
+[My therapy companion app](/projects/therabasics) was born from a conviction that engagement metrics have no place in clinical work. The dominant apps gamify therapy. Ours doesn't. That's a product decision, and it was made by the people building it — not by a PM weighing engagement KPIs.
 
 These aren't side projects in the "I'm learning React" sense. They're products with users, built on the same principle: engineers who care about the problem will build a better solution than engineers who are handed a spec. And the best ones keep running after you walk away.
 

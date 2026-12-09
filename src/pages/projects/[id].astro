@@ -1,0 +1,31 @@
+---
+// /projects/<id> — one page per featured product, all from one template.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteClose from '../../components/SiteClose.astro';
+import ProjectPage from '../../components/ProjectPage.astro';
+import { CASE_STUDIES } from '../../data/caseStudies.js';
+import type { CaseStudy, ProjectPageData } from '../../data/types';
+
+export function getStaticPaths() {
+  const withPages = CASE_STUDIES.filter((c) => c.page);
+  return withPages.map((c) => ({
+    params: { id: c.id },
+    props: { study: c, others: withPages.filter((o) => o.id !== c.id) },
+  }));
+}
+
+interface Props {
+  study: CaseStudy & { page: ProjectPageData };
+  others: CaseStudy[];
+}
+const { study, others } = Astro.props;
+---
+
+<BaseLayout title={`${study.name} — Ian Dunn`} description={`${study.name}: ${study.summary}`} ground="teal">
+  <SiteNav current="build" />
+  <main id="main">
+    <ProjectPage name={study.name} page={study.page} others={others} />
+  </main>
+  <SiteClose />
+</BaseLayout>

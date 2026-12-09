@@ -10,7 +10,7 @@ interface Props {
   label?: string; // app name, woven into the accessible labels
   direction?: 'row' | 'column'; // column = stacked, e.g. in a case-study rail
 }
-const { ios, android, height = 40, label, direction = 'row' } = Astro.props;
+const { ios, android, height = 52, label, direction = 'row' } = Astro.props;
 const name = label ?? 'the app';
 ---
 
@@ -69,10 +69,11 @@ const name = label ?? 'the app';
   .store-badges a {
     display: inline-flex;
     border-radius: 7px; /* matches the badge corner, for the focus ring */
-    transition: opacity 0.18s ease;
+    transition: transform 0.15s ease;
   }
   .store-badges a:hover {
-    opacity: 0.82;
+    opacity: 1;
+    transform: translateY(-2px);
   }
   .store-badges img {
     height: var(--badge-h);
