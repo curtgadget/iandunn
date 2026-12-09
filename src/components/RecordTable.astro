@@ -4,7 +4,7 @@
 import { RECORD } from '../data/site.js';
 ---
 
-<div class="scroller" role="region" aria-label="Where I've led teams, scrolls sideways" tabindex="0">
+<div class="scroller" role="region" aria-label="Where I've led teams">
   <table class="rec">
     <thead>
       <tr>
@@ -32,6 +32,10 @@ import { RECORD } from '../data/site.js';
 <style>
   .scroller {
     overflow-x: auto;
+  }
+  /* An inset ring, so focus shows inside the scroll box. */
+  .scroller:focus-visible {
+    outline-offset: -3px;
   }
   .rec {
     width: 100%;

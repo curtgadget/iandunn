@@ -264,6 +264,7 @@ const SIZES = { phone: '360px', card: '(max-width: 760px) 100vw, 520px', bare: '
 
   /* The product on screen */
   .stage--black {
+    --focus: var(--brass);
     background: var(--black);
     color: var(--blush);
     --rule: var(--rule-black);
@@ -271,6 +272,7 @@ const SIZES = { phone: '360px', card: '(max-width: 760px) 100vw, 520px', bare: '
     --phone-rim: #1f1f1f;
   }
   .stage--plaster {
+    --focus: var(--teal);
     background: var(--plaster);
     color: var(--teal-ink);
     --rule: var(--teal-ink);
@@ -437,9 +439,6 @@ const SIZES = { phone: '360px', card: '(max-width: 760px) 100vw, 520px', bare: '
     /* Two badges side by side fit a 350px column at 46px tall. */
     .hero-actions :global(.store-badges) {
       --badge-h: 46px !important;
-    }
-    .cover {
-      aspect-ratio: 4 / 3;
     }
     .more {
       flex-basis: 100%;

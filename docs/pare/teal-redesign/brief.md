@@ -65,3 +65,17 @@ iandunn.net is rebuilt to the design Ian approved on 2026-12-09: deep teal, blus
 - The month he left Spotify. The rebuilt résumé says "Jul 2023 - 2024" until he gives it.
 - A read of the TheraBasics page by Raven Barrow, if he wants one: it is new public copy about TheraBasics.
 - Confirmation of the TheraBasics "How it's built" table. Its README says Supabase; its packages say Postgres with Drizzle and Amazon Cognito. The table follows the packages.
+
+## Outcome
+
+2026-12-09. Built in four phases on `claude/hopeful-cerf-dfc4ae`, one commit each, in one pull request into `main`, not merged: the teal home page from `mockups/Mural-leaders.dc.html`, `/projects/futave`, `/projects/therabasics` and `/projects/pare` from one template (`mockups/Project-futave.dc.html`), About, Writing, the essay and the 404 restyled, and `public/ian-dunn-resume.pdf` printed from `resume/resume.html` by `npm run resume`.
+
+Changed during the build:
+
+- Fable 5.2 reached its limit after planning, so Opus 5.5 built every phase (Ian).
+- The résumé PDF keeps Gorilla Logic, as Ian's own résumé does; the site's table does not name it (Ian, on the preview page).
+- Focus rings take a colour per ground, and smooth scrolling is gone, after the finish gate found focus too faint or out of view.
+- The product shots on phones keep their own proportions; a 4:3 crop blurred them.
+- The `design-taste-frontend` finish gate was run on the home page and the three project pages. Its real defects were fixed; its remaining FAILs ask for the skill's own house layout (one screen per section, one heading per section, every row edge to edge, a hero entrance and a dealt moment), which the approved artboards do not follow. They are listed in the pull request, not fixed.
+
+Waiting on Ian: the month he left Spotify (the résumé says "Jul 2023 - 2024"), confirmation of TheraBasics' stack table, a read of the TheraBasics page by Raven Barrow if he wants one, and the merge.
