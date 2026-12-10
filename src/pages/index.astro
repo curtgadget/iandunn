@@ -1,301 +1,435 @@
 ---
+// Home — built section for section from the approved artboard
+// (docs/pare/teal-redesign/mockups/Mural-leaders.dc.html): hero, record,
+// How I lead, founder years, What I build, Outside work, close.
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import CaseStudyRow from '../components/CaseStudyRow.astro';
-import Plate from '../components/Plate.astro';
+import SiteClose from '../components/SiteClose.astro';
+import ArchPortrait from '../components/ArchPortrait.astro';
+import RecordTable from '../components/RecordTable.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+import { LINKS, RECORD_BEFORE, PRINCIPLES, OUTSIDE_WORK } from '../data/site.js';
 import { CASE_STUDIES } from '../data/caseStudies.js';
+import glasses from '../assets/portraits/glasses.jpg';
+import seated from '../assets/portraits/seated.jpg';
+import standing from '../assets/portraits/standing.jpg';
+import threeGForFree from '../assets/home/3gforfree.png';
 
-// Home leads with the three shipped-or-shipping case studies;
-// Stonefold lives on the Case Studies page only.
-const featured = CASE_STUDIES.slice(0, 3);
-
-// Off the clock — each role's copy ties back to the thesis.
-const weekend = [
-  {
-    role: 'People’s Warden',
-    org: 'Christ the Good Shepherd · Episcopal',
-    tie: 'Elected to represent the laity on the vestry. Less authority than the title suggests, more showing up — which is most of what leadership is.',
-  },
-  {
-    role: 'Board Member',
-    org: 'Good Shepherd Manor · Leimert Park',
-    tie: 'Affordable senior housing with long roots. Governance and stewardship: keeping a system steady for the people living inside it.',
-  },
-  {
-    role: 'Livestream Producer',
-    org: 'Sundays, 10 a.m.',
-    tie: 'Built the parish’s broadcast stack from scratch — thumbnails, bulletins, clipping, all automated. It goes live every Sunday, and it runs without me.',
-  },
-  {
-    role: 'AYSO Regional Referee',
-    org: 'U-12, most Saturdays',
-    tie: 'Whistle in hand in my kids’ league. The weekend job that quietly turned into Center Ref.',
-  },
-];
+const featured = CASE_STUDIES.filter((c) => c.featured);
+const small = CASE_STUDIES.filter((c) => !c.featured);
 ---
 
-<BaseLayout title="Ian Dunn">
-  <SiteNav active="Home" />
+<BaseLayout title="Ian Dunn — Engineering manager" ground="teal">
+  <SiteNav />
 
   <main id="main">
-    <!-- HERO — quiet paper, one declarative thesis ───────────── -->
-    <section class="section hero">
-        <div class="hero-text">
-          <h1 class="hero-thesis">
-            The best systems run without you<span class="period">.</span>
-          </h1>
-          <p class="hero-lede">
-            I run my team at Pinterest by the same rule I ship side projects
-            by: know exactly who it’s for, cut what doesn’t serve them, and
-            then get out of the way. Eight years a founder before a
-            decade-plus building for Disney, NBC, Netflix, and Spotify.
-          </p>
-
-          <div class="hero-actions">
-            <a class="cta" href="/projects">Read the case studies →</a>
-            <a class="cta-ghost" href="/about">The long way in →</a>
-          </div>
+    <section class="wrap hero" aria-labelledby="hero-h">
+      <div class="hero-copy">
+        <p class="label hero-kicker">Engineering manager at Pinterest · Los Angeles</p>
+        <h1 id="hero-h" class="display hero-title">Happy engineers are better engineers.</h1>
+        <p class="hero-body">
+          That belief is how I manage. I lead an engineering team at Pinterest, and before that I
+          managed teams at Spotify, Netflix and NBCUniversal. I still build products of my own.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--brass" href="#record">See the record</a>
+          <a class="btn btn--outline" href={LINKS.resume} download>Download resume</a>
         </div>
-
-        <figure class="hero-photo">
-          <div class="hero-frame">
-            <img src="/photos/chin-portrait.jpg" alt="Ian Dunn" loading="eager" />
-          </div>
-          <figcaption>Los Angeles · Belizean roots · whistle on Saturdays</figcaption>
-        </figure>
-      </section>
-
-    <!-- CASE STUDIES ─────────────────────────────────────────── -->
-    <section class="section case-studies">
-    <div class="block-head">
-      <div>
-        <p class="eyebrow">Case studies</p>
-        <h2 class="block-title">Things I’m building</h2>
       </div>
-      <a class="block-link" href="/projects">All case studies →</a>
-    </div>
-
-      {featured.map((c) => <CaseStudyRow study={c} />)}
+      <ArchPortrait
+        src={glasses}
+        alt="Ian Dunn holding the arm of his glasses"
+        width={520}
+        height={740}
+        minWidth={360}
+        position="60% 20%"
+        background="#8a8672"
+        eager
+      />
     </section>
 
-    <!-- OFF THE CLOCK ────────────────────────────────────────── -->
-    <section class="section service">
-    <div class="service-intro">
-      <p class="eyebrow">Off the clock</p>
-      <h2 class="block-title">The weekend</h2>
-      <p class="service-blurb">
-        The other half of the week — a small Episcopal parish in L.A., a
-        board seat, and a livestream rig that goes live at 10 a.m. sharp.
-      </p>
-
-      <!-- The artifact slot. The handoff wants a photo of the livestream
-           rig here; the portrait stands in until that shot exists. -->
-      <div class="rig">
-        <Plate src="/photos/stool-seated.jpg" alt="Ian Dunn, seated" aspect="4 / 5" />
+    <section id="record" class="ground-blush" aria-labelledby="record-h">
+      <div class="wrap block stack-48">
+        <h2 id="record-h" class="h-section">Where I've led teams</h2>
+        <RecordTable />
+        <div class="record-foot">
+          <p class="record-before">{RECORD_BEFORE}</p>
+          <div class="btn-row">
+            <a class="btn btn--ink" href={LINKS.resume} download>Download resume</a>
+            <a class="btn btn--outline" href={LINKS.linkedin}>Open LinkedIn</a>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="service-list">
-      {
-        weekend.map((row) => (
-          <article class="service-row">
-            <div class="service-line">
-              <h3 class="service-role">{row.role}</h3>
-              <span class="service-org">{row.org}</span>
+    <section id="lead" class="wrap block lead" aria-labelledby="lead-h">
+      <div class="lead-copy">
+        <h2 id="lead-h" class="h-section">How I lead</h2>
+        <p class="lede lead-body">
+          My team at Pinterest has no product manager, so the engineers sit in the scoping calls,
+          decide what to build and ship it. My job is to give them the context and the permission to
+          make those calls without me.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--outline" href={LINKS.essay}>Read the essay on how we work</a>
+        </div>
+      </div>
+      <div class="principles">
+        <h3 class="label principles-title">Three things I tell my team</h3>
+        <ul>
+          {
+            PRINCIPLES.map((p) => (
+              <li class="principle">
+                <span class="principle-title">{p.title}</span>
+                <span class="soft">{p.line}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="ground-plaster" aria-labelledby="founder-h">
+      <div class="wrap block split">
+        <ArchPortrait
+          src={seated}
+          alt="Ian Dunn seated on a stool in front of an arched teal, blush and brass mural"
+          width={400}
+          height={600}
+          position="50% 30%"
+          background="#e9dccf"
+        />
+        <div class="split-copy">
+          <h2 id="founder-h" class="h-section founder-title">I started by running my own business</h2>
+          <p class="lede measure">
+            Right out of college I started a ringtone business, 3gforfree.com, and ran it for about
+            eight years. I built the product, ran the servers, handled the billing and talked to the
+            customers.
+          </p>
+          <p class="lede measure">
+            It taught me to ship without waiting for a spec. It also taught me that a business can't
+            grow while every decision runs through one person, and that second lesson shapes how I
+            manage.
+          </p>
+          <div class="venture">
+            <Image src={threeGForFree} alt="The 3gforfree.com homepage as it ran" class="venture-shot" />
+            <div class="venture-text">
+              <span class="venture-name">3gforfree.com</span>
+              <span>Founder and operator, about eight years</span>
+              <a href={LINKS.story} class="venture-link">Read the longer story</a>
             </div>
-            <p class="service-copy">{row.tie}</p>
-          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="wrap block build" aria-labelledby="build-h">
+      <div class="build-head">
+        <h2 id="build-h" class="h-section build-title">What I build on my own time</h2>
+        <p class="lede build-intro">Two live apps, a public beta, an open-source tool and a prototype.</p>
+      </div>
+      {
+        featured.map((c) => (
+          <ProjectFeature
+            name={c.name}
+            status={c.status}
+            summary={c.summary}
+            href={c.href ?? '#build'}
+            shot={c.shot!}
+            shotAlt={c.shotAlt ?? ''}
+            shotBg={c.shotBg ?? 'transparent'}
+            shotPosition={c.shotPosition ?? '50% 50%'}
+          />
         ))
       }
+      <ul class="small">
+        {
+          small.map((c) => {
+            const body = (
+              <>
+                {c.mark === 'centerref' ? (
+                  <svg class="mark" aria-hidden="true" width="44" height="44" viewBox="0 0 1024 1024">
+                    <rect width="1024" height="1024" fill="#000000" />
+                    <line x1="82" y1="512" x2="942" y2="512" stroke="#FFFFFF" stroke-width="52" />
+                    <circle cx="512" cy="512" r="184" fill="none" stroke="#FFFFFF" stroke-width="52" />
+                    <circle cx="512" cy="512" r="36" fill="#E32635" />
+                  </svg>
+                ) : (
+                  <span class="mark mark-text" aria-hidden="true">7 × 8</span>
+                )}
+                <span class="small-name">{c.name}</span>
+                <span>{c.summary}</span>
+                <span class="soft small-status">{c.status}</span>
+              </>
+            );
+            return (
+              <li class="small-item">
+                {c.href ? <a class="small-body" href={c.href}>{body}</a> : <div class="small-body">{body}</div>}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="ground-blush" aria-labelledby="outside-h">
+      <div class="wrap block split outside">
+        <div class="split-copy outside-copy">
+          <h2 id="outside-h" class="h-section">Outside work</h2>
+          <ul class="roles">
+            {
+              OUTSIDE_WORK.map((r) => (
+                <li class="role">
+                  <span class="role-title">{r.title}</span>
+                  <span class="role-line">{r.line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <ArchPortrait
+          src={standing}
+          alt="Ian Dunn standing in front of an arched teal, blush and brass mural"
+          width={400}
+          height={600}
+          position="50% 18%"
+          background="#0f4a55"
+        />
       </div>
     </section>
   </main>
 
-  <SiteFooter />
+  <SiteClose />
 </BaseLayout>
 
 <style>
-  /* ── Hero — quiet paper, the thesis in ink ──────────────── */
+  .block {
+    padding-block: var(--section-y);
+  }
+  .stack-48 {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .soft {
+    color: var(--soft-teal);
+  }
+
+  /* Hero */
   .hero {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 64px;
-    align-items: center;
-    padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(3rem, 7vw, 5rem);
-  }
-  .hero-thesis {
-    font: 400 clamp(2.625rem, 6.5vw, 4.5rem) / 1.06 var(--font-head);
-    text-wrap: pretty;
-  }
-  .period {
-    color: var(--accent);
-  }
-  .hero-lede {
-    margin-top: 26px;
-    max-width: 540px;
-    font: 400 17px/1.65 var(--font-body);
-    color: var(--ink-soft);
-  }
-
-  .hero-actions {
-    margin-top: 34px;
+    min-height: min(828px, calc(100svh - 72px));
+    padding-top: 24px;
+    padding-bottom: 64px;
     display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-  /* An outlined button holds the eye without shouting — the terracotta
-     stays in reserve for the period and interactions. */
-  .cta {
-    display: inline-block;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    padding: 14px 25px;
-    font: 500 14px/1 var(--font-body);
-    text-decoration: none;
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-  .cta:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .cta-ghost {
-    font: 500 14px/1 var(--font-body);
-    color: var(--muted);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 3px;
-    transition: color 0.18s ease;
-  }
-  .cta-ghost:hover {
-    color: var(--accent-strong);
-  }
-
-  /* The portrait: desktop only, hairline frame, the site's warm grade. */
-  .hero-photo {
-    max-width: 300px;
-    width: 100%;
-    justify-self: end;
-  }
-  .hero-frame {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid var(--line);
-  }
-  .hero-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: var(--photo-filter);
-  }
-  .hero-photo figcaption {
-    margin-top: 8px;
-    font: 500 10px/1.4 var(--font-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ── Case studies ───────────────────────────────────────── */
-  .case-studies {
-    padding-block: 72px;
-  }
-  .block-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    gap: 48px 64px;
+    align-items: center;
   }
-  .block-title {
-    margin-top: 10px;
-    font: 400 clamp(2rem, 4vw, 2.625rem) / 1.08 var(--font-head);
-  }
-  .block-link {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.18s ease;
-  }
-  .block-link:hover {
-    color: var(--accent-strong);
-  }
-
-  /* ── Off the clock ──────────────────────────────────────── */
-  .service {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 64px;
-    align-items: start;
-    background: var(--paper-sand);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding-block: 72px;
-  }
-  .service-blurb {
-    margin-top: 18px;
-    max-width: 340px;
-    font: 400 16px/1.6 var(--font-body);
-    color: var(--ink-body);
-  }
-
-  .rig {
-    margin-top: 2.25rem;
-    max-width: 360px;
-  }
-
-  .service-row {
-    padding: 24px 0;
-    border-top: 1px solid var(--line);
-  }
-  .service-row:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .service-line {
+  .hero-copy {
+    flex: 1 1 440px;
+    min-width: 0;
     display: flex;
-    align-items: baseline;
-    gap: 14px;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .hero-kicker {
+    font-size: 16px;
+  }
+  .hero-title {
+    font-size: clamp(48px, 6vw, 86px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .hero-body {
+    font-size: 21px;
+    line-height: 32px;
+    max-width: 44ch;
+  }
+
+  /* Record */
+  .record-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 48px;
+    flex-wrap: wrap;
+  }
+  .record-before {
+    max-width: 60ch;
+  }
+
+  /* How I lead */
+  .lead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px clamp(48px, 6.6vw, 96px);
+    align-items: flex-start;
+  }
+  .lead-copy {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .lead-body {
+    max-width: 46ch;
+  }
+  .principles {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .principles-title {
+    padding-bottom: 16px;
+  }
+  .principle {
+    padding: 24px 0;
+    border-top: 1px solid var(--rule-teal);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .principle-title {
+    font: 400 28px/1.15 var(--font-display);
+  }
+
+  /* Founder years and Outside work share the portrait-beside-text layout. */
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px clamp(48px, 6vw, 96px);
+    align-items: center;
+  }
+  .split-copy {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .founder-title {
+    max-width: 18ch;
+  }
+  .measure {
+    max-width: 50ch;
+  }
+  .venture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: center;
+    border-top: 1px solid var(--teal-ink);
+    padding-top: 24px;
+  }
+  .venture-shot {
+    width: 108px;
+    height: 100px;
+    border-radius: 8px;
+  }
+  .venture-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .venture-name {
+    font-weight: 600;
+  }
+  .venture-link {
+    padding: 10px 0;
+  }
+
+  /* What I build */
+  .build {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .build-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 64px;
+    align-items: flex-end;
     justify-content: space-between;
   }
-  .service-role {
-    font: 400 clamp(1.35rem, 2.5vw, 1.625rem) / 1.15 var(--font-head);
+  .build-title {
+    max-width: 16ch;
   }
-  .service-org {
-    font-size: 12px;
-    color: var(--muted);
-    flex: none;
+  .build-intro {
+    max-width: 40ch;
   }
-  .service-copy {
-    margin-top: 10px;
-    max-width: 560px;
-    font: 400 15px/1.65 var(--font-body);
-    color: var(--ink-body);
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    border-top: 1px solid var(--rule-teal);
+    padding-top: 40px;
+  }
+  .small-item {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .small-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--rule-teal);
+  }
+  .mark-text {
+    border: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    font: 400 26px/1 var(--font-display);
+    color: var(--brass);
+  }
+  .small-name {
+    font: 400 32px/1 var(--font-display);
+  }
+  .small-status {
+    font-size: 15px;
   }
 
-  /* ── Responsive ─────────────────────────────────────────── */
+  /* Outside work */
+  .outside {
+    gap: 56px clamp(48px, 5.5vw, 80px);
+  }
+  .outside-copy {
+    flex-basis: 440px;
+    gap: 40px;
+  }
+  .role {
+    padding: 20px 0;
+    border-top: 1px solid var(--teal-ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    align-items: baseline;
+  }
+  .role:last-child {
+    border-bottom: 1px solid var(--teal-ink);
+  }
+  .role-title {
+    flex: 0 0 280px;
+    font: 400 30px/1.2 var(--font-display);
+  }
+  .role-line {
+    flex: 1 1 240px;
+  }
+
   @media (max-width: 760px) {
     .hero {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding-block: 48px;
+      padding-top: 16px;
     }
-    /* Statement first, then the portrait at real size — the figure
-       follows the text in the single-column stack. */
-    .hero-photo {
-      justify-self: start;
-      max-width: 380px;
-    }
-    .hero-actions {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-    .service {
-      grid-template-columns: 1fr;
-      gap: 36px;
+    .role-title {
+      flex-basis: 100%;
+      font-size: 26px;
     }
   }
 </style>

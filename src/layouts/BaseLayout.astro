@@ -4,11 +4,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** The page's main ground. Home and the project pages open on teal. */
+  ground?: 'teal' | 'plaster';
 }
 
 const {
   title,
-  description = 'Ian Dunn — Senior Engineering Manager at Pinterest, former founder, and builder of small things on the side. LA native, Belizean roots.',
+  description = 'Ian Dunn leads an engineering team at Pinterest and managed teams at Spotify, Netflix and NBCUniversal. He also builds FutAve, TheraBasics and Pare.',
+  ground = 'plaster',
 } = Astro.props;
 
 const canonical = Astro.site
@@ -31,7 +34,7 @@ const ogImage = Astro.site
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f5f1ea" />
+    <meta name="theme-color" content="#0f4a55" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -42,17 +45,16 @@ const ogImage = Astro.site
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts: Sorts Mill Goudy (display serif, with a true italic) +
-         JetBrains Mono (labels, captions, case-study numbers). Helvetica
-         Neue (body) is a system font and is not loaded. -->
+    <!-- Fonts: Fraunces (display, with its optical-size axis and a true
+         italic for taglines) + Figtree (body, labels and buttons). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Figtree:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class={ground === 'teal' ? 'ground-teal' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>

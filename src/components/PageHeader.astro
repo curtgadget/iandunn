@@ -1,6 +1,7 @@
 ---
-// PageHeader — the standard page-opening block: eyebrow, title, and an
-// optional intro paragraph. Used by every page except Home.
+// PageHeader — the teal band that opens the long pages (About, Writing, an
+// essay, the 404): a brass label, a Fraunces title and an optional intro.
+// Anything in the default slot (a button, say) goes under the intro.
 interface Props {
   eyebrow: string;
   title: string;
@@ -9,24 +10,37 @@ interface Props {
 const { eyebrow, title, intro } = Astro.props;
 ---
 
-<section class="section page-head">
-  <p class="eyebrow">{eyebrow}</p>
-  <h1 class="page-title">{title}</h1>
-  {intro && <p class="page-intro">{intro}</p>}
+<section class="page-head">
+  <div class="wrap inner">
+    <p class="label">{eyebrow}</p>
+    <h1 class="display page-title">{title}</h1>
+    {intro && <p class="page-intro">{intro}</p>}
+    <slot />
+  </div>
 </section>
 
 <style>
   .page-head {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 2.75rem);
+    background: var(--teal);
+    color: var(--blush);
+  }
+  .inner {
+    padding-top: clamp(32px, 6vw, 72px);
+    padding-bottom: clamp(56px, 8vw, 104px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
   .page-title {
-    margin-top: 12px;
-    font: 400 clamp(2.6rem, 7vw, 4.5rem) / 1.04 var(--font-head);
+    font-size: clamp(48px, 6vw, 86px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
   }
   .page-intro {
-    margin-top: 20px;
-    max-width: 560px;
-    font: 400 18px/1.6 var(--font-body);
-    color: var(--ink-soft);
+    max-width: 52ch;
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--soft-teal);
   }
 </style>

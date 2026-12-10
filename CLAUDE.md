@@ -18,8 +18,15 @@ npm run preview    # serve the production build locally
 ```
 
 Requires Node 18.20+, 20.3+, or 22+. There is **no test or lint tooling** — the
-only quality gate is `astro build` succeeding under TypeScript strict mode
-(`tsconfig.json` extends `astro/tsconfigs/strict`).
+only quality gate is `astro build` succeeding (`tsconfig.json` extends
+`astro/tsconfigs/strict`, but `astro build` does not type-check; `astro check`
+would need `@astrojs/check`, which is not installed).
+
+Two scripts make committed files, and neither runs during a deploy:
+`npm run resume` reprints `public/ian-dunn-resume.pdf` from `resume/resume.html`
+with headless Chrome and refuses the result if it carries a phone number or an
+email address; `npm run images` re-cuts the product images into `src/assets/`
+from Ian's other repos under `~/dev`.
 
 The build needs no environment variables; every page renders from data in the
 repo.
@@ -28,15 +35,19 @@ repo.
 
 **Single sources of truth — edit these, don't hardcode:**
 
-- `src/data/site.js` — nav items, store links (`APP_LINKS`), socials, and footer
-  columns. Shared so the nav, footer, and social rows never drift.
-- `src/data/caseStudies.js` — the shared case-study model: one entry per product
-  (opinion + problem/tradeoff/different fields, status, shot, store links). The
-  Home rows render the first three entries (teasing one field, picked by the
-  optional `tease` key); `/projects` renders all four in full. Copy edits happen
-  here, once.
-- `src/styles/global.css` — all design tokens as CSS custom properties (palette,
-  fonts, layout widths, photo grade). Change a token here and it updates sitewide.
+- `src/data/site.js` — every link (`LINKS`: call, email, résumé, LinkedIn),
+  store links (`APP_LINKS`), nav items, socials, the career record (`RECORD`),
+  the three principles and the outside-work rows. Shared so the header, the
+  close and the pages never drift.
+- `src/data/caseStudies.js` — one entry per product. Home renders the three
+  `featured` entries as equal features and the rest as small entries. Each
+  featured entry's `page` holds its whole `/projects/<id>` page; the template is
+  `src/components/ProjectPage.astro`. Its shape is `src/data/types.ts`. Copy
+  edits happen here, once.
+- `src/styles/global.css` — all design tokens as CSS custom properties
+  (palette, fonts, widths, section spacing) plus the shared classes (`.wrap`,
+  `.btn` variants, `.h-section`, `.label`, `.ground-*`). Change a token here and
+  it updates sitewide.
 
 **Component pattern** (`src/components/*.astro`): frontmatter `interface Props`
 with destructured `Astro.props`, markup, then a scoped `<style>` block. Styling is
@@ -45,29 +56,36 @@ Use `var(--token)` rather than literal colors/fonts.
 
 **Layout**: `src/layouts/BaseLayout.astro` is the document shell (meta, Open Graph,
 canonical URL, font loading, skip link). Pages compose `BaseLayout` + `SiteNav` +
-content + `SiteFooter`. Pass `active="<NavLabel>"` to `SiteNav` to mark the current
-page.
+content + `SiteClose` (the brass close and footer, `#contact`, which the header's
+Book a call jumps to). Pass `ground="teal"` to `BaseLayout` for pages that open on
+teal, and `current="build"` to `SiteNav` on project pages. Long pages open with
+`PageHeader`, the teal band.
 
-**Content lives in page frontmatter**: page data (project lists, service entries,
-etc.) is defined as plain JS objects at the top of the `.astro` page and mapped
-into components. There is no CMS or content collection.
+**Images** live in `src/assets/` and render through `astro:assets` (`<Image>`), so
+they ship as resized WebP. Every image has alt text; no image has a caption.
+
+**Content**: shared data lives in `src/data/`; one-off page copy sits in the page.
+Essays are the `writing` content collection (`src/content/writing/*.md`).
 
 ## Design constraints (from `.impeccable.md`)
 
-When touching UI, respect the established "warm editorial" direction — these are
-explicit decisions, not defaults:
+When touching UI, respect the approved teal direction (9 December 2026; the
+artboards are in `docs/pare/teal-redesign/mockups/`). These are explicit
+decisions, not defaults:
 
-- **Palette**: cream paper, ink text, terracotta accent held *in reserve* (interaction
-  + one CTA, never splashed). The accent is split into `--accent` (decoration only),
-  `--accent-strong` (accent text on light), and `--accent-on-dark` so the brand hue
-  never ships as a contrast failure.
-- **No olive/sage tones** — those belong to Ian's TheraBasics product and are kept
-  off this site for visual separation.
-- **Fonts**: Sorts Mill Goudy (display serif) + Helvetica Neue (body, a system font,
-  not loaded). JetBrains Mono is the **label voice** — eyebrows, captions, and
-  case-study numbers, small and letterspaced — never body or display text.
-- The dark panel (`--dark`) appears **only in the footer**; pages are cream paper.
-- **Plain speech over cleverness**: section titles and copy are direct ("Things I'm
-  building", not wordplay). The one deliberate flourish is the terracotta period.
-- Italic serif is for genuine quotes/taglines only; placeholders stay honest (no fake
-  screenshots or invented data).
+- **Audience**: people hiring engineering leaders. The record and how Ian leads
+  come first; the products are proof.
+- **Palette**: deep teal `--teal` (main ground), `--teal-ink` (text on light),
+  `--blush`, `--plaster`, and `--brass` held for small labels and primary
+  buttons (plus the closing panel). `--black` appears **only** behind FutAve's
+  product section.
+- **No olive or sage** (they belong to TheraBasics) and **no violet**.
+- **Fonts**: Fraunces (display) + Figtree (body, labels, buttons), both from
+  Google Fonts. No monospace anywhere.
+- Portraits sit in **arch frames** (`ArchPortrait`).
+- **Plain speech over cleverness**: first person, matter of fact, direct
+  section titles, no sweeping statements, no standalone big numbers.
+- Italic serif only for a product's tagline. Real screens only; no invented
+  data; no captions under images.
+- **Never print Ian's email address** — link it (`LINKS.email`). The public
+  résumé carries LinkedIn and iandunn.net only: no phone, no address, no email.

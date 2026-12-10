@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import SiteClose from '../components/SiteClose.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import threeGForFree from '../assets/home/3gforfree.png';
 
 // The 3gforfree screenshot is a vendored artifact from the 3G repo
 // (sites/all/themes/3gforfree/screenshot.png) — the real site, ~150px,
-// shown small and on purpose.
+// shown small and on purpose. No caption: the alt text carries it.
 
 const takeaways = [
   ['Customer instinct', 'I found the product by standing next to the people who wanted it.'],
@@ -21,7 +23,7 @@ const takeaways = [
   title="About — Ian Dunn"
   description="How a ringtone business Ian Dunn ran through his twenties shaped the engineering leader he became."
 >
-  <SiteNav active="About" />
+  <SiteNav />
 
   <main id="main">
     <PageHeader
@@ -30,9 +32,9 @@ const takeaways = [
       intro="I lead an engineering team at Pinterest now, but I didn't take the standard route here. I came into tech sideways, by building something of my own first — and the years before the formal titles taught me as much about product, systems, and ownership as anything since."
     />
 
-    <section class="section origin">
-      <p class="eyebrow">Origin story</p>
-      <h2 class="origin-head">Building before I had the title</h2>
+    <section class="wrap origin">
+      <p class="small-label">Origin story</p>
+      <h2 class="h-section">Building before I had the title</h2>
 
       <div class="origin-grid">
         <div class="origin-prose">
@@ -68,17 +70,11 @@ const takeaways = [
         </div>
 
         <aside class="origin-aside">
-          <figure class="origin-shot">
-            <img
-              src="/3gforfree-site.png"
-              alt="The 3gforfree.com homepage as it ran"
-              width="150"
-              height="139"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>3gforfree.com, the site as it ran</figcaption>
-          </figure>
+          <Image
+            src={threeGForFree}
+            alt="The 3gforfree.com homepage as it ran"
+            class="origin-shot"
+          />
           <dl class="origin-facts">
             <div><dt>Role</dt><dd>Founder and operator</dd></div>
             <div><dt>Span</dt><dd>About eight years, through my twenties</dd></div>
@@ -88,7 +84,7 @@ const takeaways = [
       </div>
 
       <div class="origin-takeaways">
-        <p class="eyebrow">What it taught me</p>
+        <p class="small-label">What it taught me</p>
         <ul>
           {
             takeaways.map(([term, gloss]) => (
@@ -101,9 +97,9 @@ const takeaways = [
       </div>
     </section>
 
-    <section class="section career">
-      <p class="eyebrow">Since then</p>
-      <h2 class="career-head">The formal years</h2>
+    <section class="wrap career">
+      <p class="small-label">Since then</p>
+      <h2 class="h-section">The formal years</h2>
       <p class="career-body">
         Everything after 3gforfree has been more conventional: engineering
         roles, then management, at Disney, NBC, Netflix, Spotify, and now
@@ -122,124 +118,95 @@ const takeaways = [
     </section>
   </main>
 
-  <SiteFooter />
+  <SiteClose />
 </BaseLayout>
 
 <style>
-  /* ── Origin story — the centerpiece, set on a tonal band ──── */
-  .origin {
-    background: var(--paper-sand);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding-block: clamp(3rem, 7vw, 5rem);
-  }
-  .origin-head {
-    margin-top: 8px;
-    font: 400 clamp(1.9rem, 4vw, 2.9rem) / 1.08 var(--font-head);
-  }
-
-  .origin-grid {
-    margin-top: clamp(1.75rem, 4vw, 2.75rem);
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: clamp(1.75rem, 5vw, 3.5rem);
-    align-items: start;
-  }
-  .origin-prose p {
-    font: 400 17px/1.65 var(--font-body);
-    color: var(--ink-body);
-  }
-  .origin-prose p + p {
-    margin-top: 1.1em;
-  }
-
-  /* ── The artifact: the real screenshot, shown small ───────── */
-  .origin-shot {
-    max-width: 220px;
-  }
-  .origin-shot img {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-  .origin-shot figcaption {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .origin-facts {
-    margin-top: 28px;
+  .origin,
+  .career {
+    padding-top: var(--section-y);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 24px;
+  }
+  .career {
+    padding-bottom: var(--section-y);
+  }
+  .small-label {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .origin-grid {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px clamp(48px, 6.6vw, 96px);
+    align-items: flex-start;
+  }
+  .origin-prose {
+    flex: 1 1 520px;
+    min-width: 0;
+    max-width: 68ch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 18px;
+    line-height: 30px;
+  }
+  .origin-aside {
+    flex: 0 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .origin-aside :global(.origin-shot) {
+    width: 150px;
+    height: auto;
+    border-radius: 8px;
+  }
+  .origin-facts > div {
+    padding: 14px 0;
+    border-top: 1px solid var(--teal-ink);
+  }
+  .origin-facts > div:last-child {
+    border-bottom: 1px solid var(--teal-ink);
   }
   .origin-facts dt {
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
   }
   .origin-facts dd {
-    margin: 3px 0 0;
-    font: 400 16px/1.4 var(--font-head);
-    color: var(--ink);
+    margin: 2px 0 0;
   }
-
-  /* ── What it taught me ────────────────────────────────────── */
   .origin-takeaways {
-    margin-top: clamp(2rem, 5vw, 3rem);
-    padding-top: clamp(1.75rem, 4vw, 2.5rem);
-    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
   .origin-takeaways ul {
-    margin-top: 16px;
-    display: grid;
-    gap: 12px;
-    max-width: 70ch;
+    max-width: 68ch;
   }
   .origin-takeaways li {
-    font: 400 15px/1.6 var(--font-body);
-    color: var(--ink-body);
+    padding: 16px 0;
+    border-top: 1px solid var(--teal-ink);
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .origin-takeaways li:last-child {
+    border-bottom: 1px solid var(--teal-ink);
   }
   .origin-takeaways strong {
     font-weight: 600;
-    color: var(--ink);
-  }
-
-  /* ── Since then ───────────────────────────────────────────── */
-  .career {
-    padding-block: clamp(3rem, 7vw, 5rem);
-  }
-  .career-head {
-    margin-top: 8px;
-    font: 400 clamp(1.9rem, 4vw, 2.9rem) / 1.08 var(--font-head);
   }
   .career-body {
-    margin-top: 18px;
-    max-width: 64ch;
-    font: 400 17px/1.65 var(--font-body);
-    color: var(--ink-body);
+    max-width: 68ch;
+    font-size: 18px;
+    line-height: 30px;
   }
   .career-link {
-    display: inline-block;
-    margin-top: 22px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent-strong);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
-  }
-  .career-link:hover {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
-  }
-
-  @media (max-width: 760px) {
-    .origin-grid {
-      grid-template-columns: 1fr;
-    }
+    align-self: flex-start;
+    padding: 10px 0;
   }
 </style>
