@@ -41,7 +41,7 @@ export const SOCIALS = [
   { label: 'Instagram', url: 'https://www.instagram.com/curtgadget' },
 ];
 
-// "Where I've led teams". Dates follow Ian's résumé; the NBCUniversal row
+// "Where I've led teams". Dates follow Ian's resume; the NBCUniversal row
 // covers the tech-lead years before the senior director role (Ian's call,
 // 9 December 2026: show the progression without naming the consultancy).
 export const RECORD = [
