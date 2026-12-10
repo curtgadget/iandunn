@@ -50,19 +50,19 @@ export const CASE_STUDIES = [
         'FutAve open on two iPhone Duos: live scores beside a match in progress, and the tactics board with the halfway line on the fold',
       coverBg: '#f6dccd',
       why: {
-        problem: 'Every soccer app lists every match as equal. None will tell you which one deserves your evening.',
+        problem:
+          'There are hundreds of soccer matches every week, and every app lists them the same way. None of them tells you which one is worth your evening.',
         tradeoff:
-          "Curation shipped before completeness. The Wave Detector calls a match before kickoff and publishes its accuracy, so when it's wrong, it's wrong in public.",
-        tradeoffLink: { label: 'See its accuracy on futave.com', href: 'https://futave.com/wave-accuracy' },
+          "FutAve makes a call on every match before kickoff, which means it's sometimes wrong. So after full time, every match page answers one question: did it deliver?",
         different:
-          'It starts with the recommendation and attaches the scores, not the other way around. The AI layer explains each call instead of hiding it.',
+          'It leads with a recommendation, from "Don\'t miss this one" to "One for the fans", and makes the case in plain words: what\'s at stake, who\'s in form, who to watch. Live scores, lineups and tables are all there too. They just aren\'t the headline.',
       },
       stage: 'black',
       blocks: [
         {
           heading: 'How it makes the call',
           paragraphs: [
-            "The Wave Detector scores every match before kickoff from four things: league standings and form, head-to-head history, rivalry, and what's at stake. The score becomes one of four recommendations.",
+            "Before kickoff, FutAve rates every match on what it promises: the table, form, the history between the two teams, rivalry and what's at stake. That rating becomes one of four recommendations.",
           ],
           list: ["Don't miss this one", 'Worth your time', "If you're free", 'One for the fans'],
           image: futaveMatch,
@@ -72,7 +72,7 @@ export const CASE_STUDIES = [
         {
           heading: 'Then it explains itself',
           paragraphs: [
-            'Each match gets written context: why it matters, the storylines, and the players to watch. The score and its breakdown stay on the match page for anyone who wants the detail.',
+            'Each match gets written context: why it matters, the storylines, and the players to watch. The rating and its breakdown stay on the match page for anyone who wants the detail.',
           ],
           image: futaveTalkingPoints,
           imageAlt: "FutAve's talking points for Hibernian against Rangers",
