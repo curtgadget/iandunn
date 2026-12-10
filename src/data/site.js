@@ -33,12 +33,11 @@ export const NAV_ITEMS = [
   { label: 'LinkedIn', href: LINKS.linkedin },
 ];
 
-// Footer, in the artboard's order.
+// Footer: professional links only (Ian, 9 December 2026: no Threads or
+// Instagram).
 export const SOCIALS = [
   { label: 'LinkedIn', url: LINKS.linkedin },
   { label: 'GitHub', url: 'https://github.com/curtgadget' },
-  { label: 'Threads', url: 'https://www.threads.com/@curtgadget' },
-  { label: 'Instagram', url: 'https://www.instagram.com/curtgadget' },
 ];
 
 // "Where I've led teams". Dates follow Ian's resume; the NBCUniversal row

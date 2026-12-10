@@ -78,4 +78,4 @@ Changed during the build:
 - The product shots on phones keep their own proportions; a 4:3 crop blurred them.
 - The `design-taste-frontend` finish gate was run on the home page and the three project pages. Its real defects were fixed; its remaining FAILs ask for the skill's own house layout (one screen per section, one heading per section, every row edge to edge, a hero entrance and a dealt moment), which the approved artboards do not follow. They are listed in the pull request, not fixed.
 
-Waiting on Ian: the month he left Spotify (the résumé says "Jul 2023 - 2024"), confirmation of TheraBasics' stack table, a read of the TheraBasics page by Raven Barrow if he wants one, and the merge.
+Settled after the pull request opened (Ian): Spotify ended in March 2024, so the resume reads "Jul 2023 - Mar 2024"; TheraBasics' stack table is right (it does not use Supabase); Raven Barrow signed off on the TheraBasics page; the footer keeps only LinkedIn and GitHub; the close reads "Say hello"; "resume" is spelled without accents. Waiting on Ian: the merge.
